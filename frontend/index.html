@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Shortener — Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>URL Shortener</h1>
+      <p>Painel de controle do encurtador de URLs</p>
+    </header>
+
+    <!-- Settings panel (first time setup) -->
+    <section id="settings-panel" class="card hidden">
+      <h2>Configuração inicial</h2>
+      <div class="form-group">
+        <label for="api-url">URL base do API Gateway</label>
+        <input type="url" id="api-url" placeholder="https://xxxxxx.execute-api.us-east-1.amazonaws.com">
+        <small>Encontre em: Terraform output → <code>api_gateway_url</code></small>
+      </div>
+      <div class="form-group">
+        <label for="api-key">API Key</label>
+        <input type="password" id="api-key" placeholder="Sua chave de API">
+        <small>Encontre em: <code>terraform output api_key</code></small>
+      </div>
+      <button id="save-settings" class="btn btn-primary">Salvar e conectar</button>
+    </section>
+
+    <!-- Short URL card -->
+    <section id="short-url-card" class="card hidden">
+      <div class="card-header">
+        <h2>URL Encurtada</h2>
+        <button id="open-settings" class="btn btn-ghost">Configurações</button>
+      </div>
+      <div class="short-url-display">
+        <code id="short-url-text"></code>
+        <button id="copy-btn" class="btn btn-secondary">Copiar</button>
+      </div>
+      <div id="qrcode-container">
+        <div id="qrcode"></div>
+        <p class="qr-label">Escaneie para acessar</p>
+      </div>
+    </section>
+
+    <!-- Current destination -->
+    <section id="destination-card" class="card hidden">
+      <h2>Destino atual</h2>
+      <div id="current-url-display" class="current-url">
+        <span id="current-url-text">Carregando...</span>
+      </div>
+    </section>
+
+    <!-- Update form -->
+    <section id="update-card" class="card hidden">
+      <h2>Alterar destino</h2>
+      <div class="form-group">
+        <label for="new-url">Nova URL de destino</label>
+        <input type="url" id="new-url" placeholder="https://exemplo.com/pagina">
+      </div>
+      <button id="update-btn" class="btn btn-primary">Salvar</button>
+      <div id="status-msg" class="status-msg hidden"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

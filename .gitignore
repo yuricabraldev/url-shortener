@@ -1,0 +1,12 @@
+# Node
+node_modules/
+backend/dist/
+
+# Terraform
+terraform/.terraform/
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+
+# Secrets
+*.tfvars
+.env
