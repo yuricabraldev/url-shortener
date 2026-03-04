@@ -72,7 +72,10 @@ export const handler = async (event: APIGatewayProxyEventV2): Promise<Response> 
     }
 
     try {
-      new URL(url);
+      const parsed = new URL(url);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+        return json(400, { error: "Apenas URLs http:// e https:// são permitidas" });
+      }
     } catch {
       return json(400, { error: "URL inválida" });
     }
